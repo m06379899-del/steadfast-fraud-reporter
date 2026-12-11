@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "SteadFast Fraud Reporter",
+  "version": "1.4.0",
+  "description": "1-click fraud report for the SteadFast Courier merchant panel — fill phone, name and reasons, hit Report Koro.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SteadFast Fraud Reporter"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://steadfast.com.bd/*"
+  ],
+  "content_scripts": [
+    {
+      "js": [
+        "engine.js",
+        "content.js"
+      ],
+      "matches": [
+        "https://steadfast.com.bd/user/frauds/create*"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

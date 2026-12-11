@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+  <!-- Decoy: an unrelated search form that must NOT be picked -->
+  <form method="GET" action="https://steadfast.com.bd/user/parcels">
+    <input type="text" name="search" placeholder="Search by parcel id">
+    <button type="submit">Search</button>
+  </form>
+
+  <!-- Realistic Laravel-style fraud report form -->
+  <form method="POST" action="/user/frauds">
+    <input type="hidden" name="_token" value="TESTTOKEN123">
+
+    <div class="form-group">
+      <label for="phone">Customer phone number</label>
+      <input type="text" id="phone" name="phone" placeholder="01XXXXXXXXXX" required>
+    </div>
+
+    <div class="form-group">
+      <label for="cname">Customer name</label>
+      <input type="text" id="cname" name="customer_name" placeholder="The name on the order" required>
+    </div>
+
+    <div class="form-group">
+      <label>What happened?</label>
+      <label><input type="checkbox" name="reasons[]" value="Not answering calls"> Not answering calls</label>
+      <label><input type="checkbox" name="reasons[]" value="3"> Blocked the number</label>
+      <label><input type="checkbox" name="reasons[]" value="Cancelled after confirming"> Cancelled after confirming</label>
+      <label><input type="checkbox" name="reasons[]" value="refused_to_take"> Refused to take, no reason given</label>
+      <label><input type="checkbox" name="reasons[]" value="Fake order"> Fake order</label>
+      <label><input type="checkbox" name="reasons[]" value="Haggled or wanted to pay less"> Haggled or wanted to pay less</label>
+      <label><input type="checkbox" name="reasons[]" value="Refused to give the delivery charge"> Refused to give the delivery charge</label>
+      <label><input type="checkbox" name="reasons[]" value="Misbehaved with the delivery man"> Misbehaved with the delivery man</label>
+      <label><input type="checkbox" name="reasons[]" value="Wrong or incomplete address"> Wrong or incomplete address</label>
+      <label><input type="checkbox" name="reasons[]" value="Used the product, then returned it"> Used the product, then returned it</label>
+      <label><input type="checkbox" name="reasons[]" value="Other"> Other</label>
+    </div>
+
+    <div class="form-group">
+      <label for="details">What happened, in your words</label>
+      <textarea id="details" name="details" rows="3"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="parcel">Parcel ID</label>
+      <input type="text" id="parcel" name="parcel_id" placeholder="Parcel ID">
+    </div>
+
+    <button type="submit">Submit report</button>
+  </form>
+
+</body>
+</html>
